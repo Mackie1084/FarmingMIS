@@ -1,0 +1,65 @@
+﻿@model IEnumerable<FarminMIS.Models.FarmField>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.FarmFieldName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AreaHectares)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SoilType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IrrigationType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Farm)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.FarmFieldName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AreaHectares)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SoilType)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IrrigationType)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Farm.FarmId)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.FarmFieldId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.FarmFieldId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.FarmFieldId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

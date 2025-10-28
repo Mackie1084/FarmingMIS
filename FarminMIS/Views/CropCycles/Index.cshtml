@@ -1,0 +1,71 @@
+﻿@model IEnumerable<FarminMIS.Models.CropCycle>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.PlantingDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ExpectedHarvestDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ActualHarvestDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.YieldKg)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Remarks)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FarmField)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Crop)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.PlantingDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ExpectedHarvestDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ActualHarvestDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.YieldKg)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Remarks)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FarmField.FarmFieldId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Crop.CropId)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.CycleId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.CycleId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.CycleId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
